@@ -42,6 +42,42 @@
       "since": "0.16",
       "message": "std.mem.tokenize is deprecated in favor of explicit tokenizers.",
       "suggestion": "Use 'std.mem.tokenizeAny', 'tokenizeScalar', or 'tokenizeSequence'."
+    },
+    {
+      "pattern": " ** ",
+      "since": "0.17",
+      "message": "Array repetition operator '**' is removed in Zig 0.17.0.",
+      "suggestion": "Use '@splat(val)' for repeated array initialization."
+    },
+    {
+      "pattern": "@intFromEnum(",
+      "since": "0.17",
+      "message": "@intFromEnum is renamed in Zig 0.17.0.",
+      "suggestion": "Use '@backingInt(val)' instead."
+    },
+    {
+      "pattern": "@enumFromInt(",
+      "since": "0.17",
+      "message": "@enumFromInt is renamed in Zig 0.17.0.",
+      "suggestion": "Use '@fromBackingInt(val)' instead."
+    },
+    {
+      "pattern": "@cImport(",
+      "since": "0.17",
+      "message": "@cImport is removed in Zig 0.17.0.",
+      "suggestion": "Use build-time translate-c (b.addTranslateC) or explicit extern declarations."
+    },
+    {
+      "pattern": "errdefer |",
+      "since": "0.17",
+      "message": "errdefer payload captures ('errdefer |err|') are removed in Zig 0.17.0.",
+      "suggestion": "Use plain 'errdefer' without error capture, or handle the error explicitly at the return site."
+    },
+    {
+      "pattern": "void{}",
+      "since": "0.17",
+      "message": "Empty 'void{}' literal syntax is removed in Zig 0.17.0.",
+      "suggestion": "Use '{}' instead of 'void{}'."
     }
   ]
 }

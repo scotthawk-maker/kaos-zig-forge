@@ -293,7 +293,11 @@ test "embedded rules.json parses and filters by version" {
     defer none.deinit();
     try std.testing.expectEqual(@as(usize, 0), none.rules.len);
 
-    var all = try loadRules(std.testing.io, a, "0.16", null);
-    defer all.deinit();
-    try std.testing.expect(all.rules.len > 0);
+    var all16 = try loadRules(std.testing.io, a, "0.16", null);
+    defer all16.deinit();
+    try std.testing.expect(all16.rules.len > 0);
+
+    var all17 = try loadRules(std.testing.io, a, "0.17", null);
+    defer all17.deinit();
+    try std.testing.expect(all17.rules.len > all16.rules.len);
 }
