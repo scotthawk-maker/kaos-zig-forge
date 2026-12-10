@@ -62,9 +62,9 @@ pub fn generate(dir: std.Io.Dir, io: std.Io, project_name: []const u8) !void {
         \\pub const ShmRing = extern struct {{
         \\    // Head and Tail separated by 64-byte cache line padding to prevent false sharing
         \\    head: std.atomic.Value(usize) align(64) = std.atomic.Value(usize).init(0),
-        \\    _pad0: [56]u8 = [_]u8{{0}} ** 56,
+        \\    _pad0: [56]u8 = @splat(0),
         \\    tail: std.atomic.Value(usize) align(64) = std.atomic.Value(usize).init(0),
-        \\    _pad1: [56]u8 = [_]u8{{0}} ** 56,
+        \\    _pad1: [56]u8 = @splat(0),
         \\    entries: [RING_CAPACITY]Message align(64) = undefined,
         \\
         \\    pub fn tryPush(self: *ShmRing, msg: Message) bool {{

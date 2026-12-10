@@ -122,8 +122,8 @@ pub fn generate(dir: std.Io.Dir, io: std.Io, project_name: []const u8) !void {
         \\}}
         \\
         \\test "dotProduct correctness" {{
-        \\    const a = [_]f32{{1.0}} ** 128;
-        \\    const b = [_]f32{{2.0}} ** 128;
+        \\    const a: [128]f32 = @splat(1.0);
+        \\    const b: [128]f32 = @splat(2.0);
         \\    const a_aligned: []align(64) const f32 = &a;
         \\    const b_aligned: []align(64) const f32 = &b;
         \\    try std.testing.expectEqual(@as(f32, 256.0), dotProduct(a_aligned, b_aligned));

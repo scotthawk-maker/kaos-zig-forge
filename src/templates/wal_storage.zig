@@ -56,7 +56,7 @@ pub fn generate(dir: std.Io.Dir, io: std.Io, project_name: []const u8) !void {
         \\    timestamp_ns: u64,
         \\    data_len: u32,
         \\    crc32: u32,
-        \\    data: [SECTOR_SIZE - 28]u8 = [_]u8{{0}} ** (SECTOR_SIZE - 28),
+        \\    data: [SECTOR_SIZE - 28]u8 = @splat(0),
         \\
         \\    pub fn init(seq: u64, ts: u64, payload: []const u8) WalSector {{
         \\        var s = WalSector{{
